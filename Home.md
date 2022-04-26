@@ -5,3 +5,5 @@ JavaScript nuggets: https://www.youtube.com/watch?v=80KX6aD9R7M&list=PLnHJACx3Nw
 
 
 Git - https://github.com/john-smilga
+
+Free Hosting - https://app.netlify.com/  (just drag and drop your build folder)
