@@ -13,3 +13,5 @@ Free Hosting - https://app.netlify.com/  (just drag and drop your build folder)
 https://github.com/john-smilga/react-projects
 
 Axios - https://github.com/john-smilga/axios-tutorial-react
+
+API for practice - https://course-api.com/
