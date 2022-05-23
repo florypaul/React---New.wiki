@@ -1,0 +1,29 @@
+1. **Install Redux toolkit **
+npm install @reduxjs/toolkit react-redux
+
+2. **Create Store **- a new store.js file
+* In store.js - {{{import { configureStore } from '@reduxjs/toolkit';}}}
+*{{{ export const store = configureStore({}}}
+{{{  reducer: {},}}}
+{{{});}}}
+
+3. **Setup Provider** in index.js file
+* Import store.js in index.js 
+* Import Provider from react-redux
+* Wrap main App component with the Provider component and pass store to the provider
+
+In index.js 
+
+{{{import { store } from './store';}}}
+
+{{{import { Provider } from 'react-redux';}}}
+
+{{{ReactDOM.render(}}}
+{{{  <React.StrictMode>}}}
+{{{    <Provider store={store}>}}}
+{{{      <App />}}}
+{{{    </Provider>}}}
+{{{  </React.StrictMode>,}}}
+{{{  document.getElementById('root')}}}
+{{{);}}}
+
