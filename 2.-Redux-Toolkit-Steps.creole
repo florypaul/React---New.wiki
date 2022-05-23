@@ -10,7 +10,7 @@ npm install @reduxjs/toolkit react-redux
 3. **Setup Provider** in index.js file
 * Import store.js in index.js 
 * Import Provider from react-redux
-* Wrap main App component with the Provider component and pass store to the provider
+* Wrap main App component with the Provider component and pass store prop to the Provider
 
 In index.js 
 
@@ -26,4 +26,51 @@ In index.js
 {{{  </React.StrictMode>,}}}
 {{{  document.getElementById('root')}}}
 {{{);}}}
+
+4. **Create Slice** - based on the number of features you have. Slice holds all the state of a feature with it's initial value
+In a shopping cart app - Cart and overlay are the 2 features
+
+* create feature folder inside it create cart folder, inside cart create cartSlice.js
+* In cartSlice.js 
+* Import createSlice from redux/toolkit
+* in createSlice set default value 
+* export cartSlice.reducer (reducer is responsible for modifying the state values)
+
+{{{import { createSlice } from '@reduxjs/toolkit';}}}
+
+{{{const initialState = {}}}
+{{{    cartItem: [],}}}
+{{{    amount:0,}}}
+{{{    total:0,}}}
+{{{    isLoading: true,}}}
+{{{};}}}
+{{{const cartSlice = createSlice({}}}
+{{{    name:cartSlice,}}}
+{{{    initialState,}}}
+{{{});}}}
+
+{{{export default cartSlice.reducer;}}}
+
+Note: when you console log cartSlice you will see the following:
+name: cart
+action:
+getInitialSate
+reducer
+caseReducers
+
+we are exporting only reducer in our cartSlice file 
+
+5. **Import reducer from cartSlice in store.js**, we named it cartReducer and p**ass it as a reducer** with any name 
+In store.js
+{{{import { configureStore } from "@reduxjs/toolkit";}}}
+{{{import cartReducer  from "./features/cart/cartSlice";}}}
+{{{export const store = configureStore({}}}
+{{{    reducer : { }}}
+{{{        cart: cartReducer}}}
+{{{    }}}}
+{{{})}}}
+
+6. **Access that initial state** in any component
+Using useSelector()
+
 
