@@ -1,4 +1,6 @@
 Welcome to the React---New wiki!
+[Coding Addict](https://www.youtube.com/c/CodingAddict) [https://www.johnsmilga.com]
+
 https://cognizant.udemy.com/course/react-tutorial-and-projects-course/learn/lecture/12499178#overview
 
 JavaScript nuggets: https://www.youtube.com/watch?v=80KX6aD9R7M&list=PLnHJACx3NwAfRUcuKaYhZ6T5NRIpzgNGJ 
@@ -15,3 +17,5 @@ https://github.com/john-smilga/react-projects
 Axios - https://github.com/john-smilga/axios-tutorial-react
 
 API for practice - https://course-api.com/
+
+Old Redux - https://www.youtube.com/watch?v=mNIcu00bciM  
