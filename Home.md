@@ -20,4 +20,4 @@ API for practice - https://course-api.com/
 
 Old Redux - https://www.youtube.com/watch?v=mNIcu00bciM  
 
-Redux Toolkit - https://redux-toolkit.js.org/ npm install @reduxjs/toolkit
+Redux Toolkit - https://redux-toolkit.js.org/ npm install @reduxjs/toolkit react-redux
