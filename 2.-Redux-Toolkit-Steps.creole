@@ -70,7 +70,13 @@ In store.js
 {{{    }}}}
 {{{})}}}
 
-6. **Access that initial state** in any component
-Using useSelector()
+6. **Access that initial state** in any component - 
+Using **useSelector()**
+In component file 
+* import { useSelector } from "react-redux"
+* destructure the inital value of cart state from the store
+
+{{{const {amount} = useSelector((store)=>store.cart);}}} // you can call store as state also
+{{{const {amount} = useSelector((state)=>state.cart);}}} // it is the same
 
 
