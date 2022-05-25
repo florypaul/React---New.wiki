@@ -103,6 +103,7 @@ const {cartItems} = useSelector((state)=> state.cart);
 
 {{{import {useDispatch} from "react-redux";}}}
 {{{const dispatch = useDispatch();}}}
+
 //in the onClick even handler give an arrow function and call the function inside dispatch function
 {{{<button className="btn clear-btn" onClick={()=>dispatch(clearCart())}>clear cart</button>}}}
 {{{<button className="btn" onClick={()=>dispatch(removeItem(id)))}> </button>}}}
