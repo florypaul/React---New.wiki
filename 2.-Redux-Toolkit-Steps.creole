@@ -79,4 +79,32 @@ In component file
 {{{const {amount} = useSelector((store)=>store.cart);}}} // you can call store as state also
 {{{const {amount} = useSelector((state)=>state.cart);}}} // it is the same
 
+In the cartSlice we can set initial state for cartItem: to cartItems (data from API call)
+and use it inside your component using useSelector 
+const {cartItems} = useSelector((state)=> state.cart);
+
+7. Write functions in cartSlice inside reducers object
+{{{{{{const cartSlice = createSlice({}}}}}}
+{{{{{{    name:'cart',}}}}}}
+{{{{{{    initialState,}}}}}}
+{{{{{{    reducers: {}}}}}}
+{{{{{{      clearCart:(state) => {}}}}}}
+{{{{{{            state.cartItems = [];}}}}}}
+{{{{{{      },}}}}}}
+{{{{{{      removeItem: (state, action) => {}}}}}}
+{{{{{{        const itemId = action.payload;}}}}}}
+{{{{{{        state.cartItems = state.cartItems.filter((item) =>}}}}}}
+{{{{{{         item.id !== itemId);}}}}}}
+{{{{{{      }}}}}}}
+{{{{{{    }}}}}}}
+{{{{{{});}}}}}}
+
+8. Make a call to the above reducer function from a component using useDispatch
+
+{{{import {useDispatch} from "react-redux";}}}
+{{{const dispatch = useDispatch();}}}
+//in the onClick even handler give an arrow function and call the function inside dispatch function
+{{{<button className="btn clear-btn" onClick={()=>dispatch(clearCart())}>clear cart</button>}}}
+{{{<button className="btn" onClick={()=>dispatch(removeItem(id)))}> </button>}}}
+
 
