@@ -45,17 +45,6 @@ javascript
 >         }
 >     }
 
->     function login(username, password) {
->          // Authenticate the user here (dummy implementation)
->          if (username === "admin" && password === "password") {
->            loggedIn = true;
->             user = { username: username };
->              console.log("Login successful.");
->          } else {
->              console.log("Login failed. Invalid credentials.");
->          }
->      }
-
 >     function logout() {
 >         loggedIn = false;
 >         user = null;
