@@ -467,6 +467,9 @@ When a user sends a message, the server notifies all other connected clients, tr
 4. **Architectural patters** are those that help solve problems around software design in a broad sense. Generally related to how to design your system and ensure high availability, mitigate risks and avoid performance bottlenecks
 Examples are MVC and MVVM
 
+References - https://kinsta.com/blog/javascript-design-patterns/   
+https://www.toptal.com/react/react-design-patterns-and-best-practices 
+https://www.youtube.com/watch?v=iOSKV2rmj-A  tutorial 
 
 
 
