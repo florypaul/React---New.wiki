@@ -292,6 +292,59 @@ Other parts of the application, such as the product page or the checkout page, c
 The internal implementation details of the shopping cart module are hidden from other parts of the application, promoting encapsulation and modularity.
 In both examples, the Observer pattern and the Module pattern help in organizing and managing the application's components, promoting maintainability, scalability, and separation of concerns.
 
+>    const ShoppingCartModule = (() => {
+>      // Private variables
+>      let cart = [];
+
+>      // Private methods
+>      const calculateTotal = () => {
+>        let total = 0;
+>        cart.forEach(item => {
+>          total += item.price * item.quantity;
+>        });
+>        return total;
+>      };
+
+>      // Public methods
+>      return {
+>        addItem: (product, quantity) => {
+>          cart.push({ product, quantity });
+>          console.log(`${quantity} ${product.name}(s) added to the cart.`);
+>        },
+>        removeItem: (index) => {
+>          if (index >= 0 && index < cart.length) {
+>            const removedItem = cart.splice(index, 1)[0];
+>            console.log(`${removedItem.quantity} ${removedItem.product.name}(s) removed from the cart.`);
+>          } else {
+>            console.log("Invalid index.");
+>          }
+>        },
+>        getCart: () => {
+>          return cart;
+>        },
+>        getTotal: () => {
+>          return calculateTotal();
+>        }
+>      };
+>    })();
+
+// Usage
+ >   ShoppingCartModule.addItem({ name: "Laptop", price: 1000 }, 2);
+>    ShoppingCartModule.addItem({ name: "Phone", price: 500 }, 1);
+>    console.log("Current Cart:", ShoppingCartModule.getCart());
+>    console.log("Total:", ShoppingCartModule.getTotal());
+>    ShoppingCartModule.removeItem(0);
+>    console.log("Updated Cart:", ShoppingCartModule.getCart());
+>    console.log("Total:", ShoppingCartModule.getTotal());
+
+In this example:
+
+We create a ShoppingCartModule using an Immediately Invoked Function Expression (IIFE) to encapsulate the module's functionality.
+Inside the module, we have a private variable cart to store the items added to the shopping cart.
+We define private methods such as calculateTotal to calculate the total price of items in the cart.
+Public methods like addItem, removeItem, getCart, and getTotal are returned from the module, allowing external code to interact with the shopping cart.
+External code can use the addItem method to add items to the cart, removeItem method to remove items by index, getCart method to retrieve the current cart items, and getTotal method to get the total price of items in the cart.
+This Shopping Cart Module demonstrates how the Module pattern can be used to encapsulate related functionality, promote information hiding, and provide a clean and organized way to manage shopping cart operations in a JavaScript application.
 
 2.** Structural patterns** are those that help solve problems around managing the structure of JavaScript objects. These problems include creating a relationship between two unlike objects.
 
