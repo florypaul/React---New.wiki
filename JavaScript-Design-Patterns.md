@@ -292,9 +292,9 @@ Other parts of the application, such as the product page or the checkout page, c
 The internal implementation details of the shopping cart module are hidden from other parts of the application, promoting encapsulation and modularity.
 In both examples, the Observer pattern and the Module pattern help in organizing and managing the application's components, promoting maintainability, scalability, and separation of concerns.
 
->    const ShoppingCartModule = (() => {
->      // Private variables
->      let cart = [];
+>     const ShoppingCartModule = (() => {
+>       // Private variables
+>       let cart = [];
 
 >      // Private methods
 >      const calculateTotal = () => {
@@ -329,13 +329,13 @@ In both examples, the Observer pattern and the Module pattern help in organizing
 >    })();
 
 // Usage
- >   ShoppingCartModule.addItem({ name: "Laptop", price: 1000 }, 2);
->    ShoppingCartModule.addItem({ name: "Phone", price: 500 }, 1);
->    console.log("Current Cart:", ShoppingCartModule.getCart());
->    console.log("Total:", ShoppingCartModule.getTotal());
->    ShoppingCartModule.removeItem(0);
->    console.log("Updated Cart:", ShoppingCartModule.getCart());
->    console.log("Total:", ShoppingCartModule.getTotal());
+>    ShoppingCartModule.addItem({ name: "Laptop", price: 1000 }, 2);
+>     ShoppingCartModule.addItem({ name: "Phone", price: 500 }, 1);
+>     console.log("Current Cart:", ShoppingCartModule.getCart());
+>     console.log("Total:", ShoppingCartModule.getTotal());
+>     ShoppingCartModule.removeItem(0);
+>     console.log("Updated Cart:", ShoppingCartModule.getCart());
+>     console.log("Total:", ShoppingCartModule.getTotal());
 
 In this example:
 
