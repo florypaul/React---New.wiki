@@ -1,6 +1,6 @@
 **Introduction:** When building JavaScript applications, we may encounter scenarios where we need to build objects in a certain predefined fashion or reuse a common class by modifying or adapting it to multiple use cases.
 
-Programmers have faced set of recurring issues when developing applications. It not convenient to solve these problems again and again. Over time some developers chose to document tried and tested ways to tackle these issues so others could refer back to the solutions with ease. 
+Programmers have faced set of recurring issues when developing applications. It's not convenient to solve these problems again and again. Over time some developers chose to document tried and tested ways to tackle these issues so others could refer back to the solutions with ease. 
 
 As more and more developers chose to use these solutions and recognized their efficiency in solving their problems, they became accepted as a standard way of problem-solving and were given the name "design patterns"
 
