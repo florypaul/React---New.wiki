@@ -28,10 +28,12 @@ javascript
 // Authentication singleton
 
 // Private methods
-> const AuthManager = (function () {
-> // Private variables
->  let loggedIn = false;
->  let user = null;
+
+>      const AuthManager = (function () {
+>       // Private variables
+>       let loggedIn = false;
+>       let user = null;
+
 >     function login(username, password) {
 >         // Authenticate the user here (dummy implementation)
 >         if (username === "admin" && password === "password") {
@@ -42,6 +44,17 @@ javascript
 >             console.log("Login failed. Invalid credentials.");
 >         }
 >     }
+
+>     function login(username, password) {
+>          // Authenticate the user here (dummy implementation)
+>          if (username === "admin" && password === "password") {
+>            loggedIn = true;
+>             user = { username: username };
+>              console.log("Login successful.");
+>          } else {
+>              console.log("Login failed. Invalid credentials.");
+>          }
+>      }
 
 >     function logout() {
 >         loggedIn = false;
@@ -64,18 +77,19 @@ javascript
 >         isLoggedIn: isLoggedIn,
 >         getUser: getUser
 >     };
-> })();
+   })();
 
-> // Example usage
-> AuthManager.login("admin", "password");
-> console.log(AuthManager.isLoggedIn()); // Output: true
+>     // Example usage
+>     AuthManager.login("admin", "password");
+>     console.log(AuthManager.isLoggedIn()); // Output: true
 
-> const currentUser = AuthManager.getUser();
-> console.log(currentUser); // Output: { username: "admin" }
+>     const currentUser = AuthManager.getUser();
+>     console.log(currentUser); // Output: { username: "admin" }
 
-> AuthManager.logout();
-> console.log(AuthManager.isLoggedIn()); // Output: false
-> In this example:
+>     AuthManager.logout();
+>      console.log(AuthManager.isLoggedIn()); // Output: false
+
+     In this example:
 
 > The AuthManager function is immediately invoked to create a closure, encapsulating private variables and functions.
 > loggedIn and user are private variables that hold the authentication state and user information, respectively.
@@ -92,61 +106,63 @@ In a payment processing system, you may have different payment methods such as c
 Here's how you can implement it in JavaScript:
 Copy code
 // Payment interface
-> class Payment {
->     process(amount) {
->         throw new Error("Method 'process()' must be implemented");
->     }
-> }
+>     class Payment {
+>            process(amount) {
+>               throw new Error("Method 'process()' must be implemented");
+>          }
+>        }
 
-> // Concrete payment methods
-> class CreditCardPayment extends Payment {
->     process(amount) {
->         console.log(`Processing credit card payment for $${amount}`);
->         // Logic to process credit card payment
->     }
-> }
+>      // Concrete payment methods
+>     class CreditCardPayment extends Payment {
+>         process(amount) {
+>             console.log(`Processing credit card payment for $${amount}`);
+>             // Logic to process credit card payment
+>          }
+>      }
 
-> class PayPalPayment extends Payment {
->     process(amount) {
->         console.log(`Processing PayPal payment for $${amount}`);
->         // Logic to process PayPal payment
->     }
-> }
+>      class PayPalPayment extends Payment {
+>          process(amount) {
+>              console.log(`Processing PayPal payment for $${amount}`);
+>              // Logic to process PayPal payment
+>          }
+>      }
 
-> class BankTransferPayment extends Payment {
->     process(amount) {
->         console.log(`Processing bank transfer payment for $${amount}`);
->         // Logic to process bank transfer payment
->     }
-> }
+>      class BankTransferPayment extends Payment {
+>          process(amount) {
+>             console.log(`Processing bank transfer payment for $${amount}`);
+>             // Logic to process bank transfer payment
+>          }
+>      }
 
-> // Payment Factory
-> class PaymentFactory {
->     createPayment(method) {
->         switch (method) {
->             case "creditcard":
->                 return new CreditCardPayment();
->             case "paypal":
->                 return new PayPalPayment();
->             case "banktransfer":
->                 return new BankTransferPayment();
->             default:
->                 throw new Error("Invalid payment method");
->         }
->     }
-> }
+>     // Payment Factory
+>      class PaymentFactory {
+>          createPayment(method) {
+>              switch (method) {
+>                  case "creditcard":
+>                      return new CreditCardPayment();
+>                  case "paypal":
+>                      return new PayPalPayment();
+>                 case "banktransfer":
+>                      return new BankTransferPayment();
+>                  default:
+>                      throw new Error("Invalid payment method");
+>              }
+>          }
+>      }
 
-> // Example usage
-> const paymentFactory = new PaymentFactory();
+>      // Example usage
+>      const paymentFactory = new PaymentFactory();
 
-> const creditCardPayment = paymentFactory.createPayment("creditcard");
-> creditCardPayment.process(100); // Output: Processing credit card payment for 00
+>      const creditCardPayment = paymentFactory.createPayment("creditcard");
+>      creditCardPayment.process(100); // Output: Processing credit card payment for 00
 
-> const paypalPayment = paymentFactory.createPayment("paypal");
-> paypalPayment.process(50); // Output: Processing PayPal payment for 0
+>      const paypalPayment = paymentFactory.createPayment("paypal");
+>      paypalPayment.process(50); // Output: Processing PayPal payment for 0
 
->  const bankTransferPayment = paymentFactory.createPayment("banktransfer");
->  bankTransferPayment.process(200); // Output: Processing bank transfer payment for 00
+>       const bankTransferPayment = paymentFactory.createPayment("banktransfer");
+>      bankTransferPayment.process(200); // Output: Processing bank transfer payment for 00
+
+
 In this example:
 
 The Payment class is an interface representing a generic payment method with a process() method that must be implemented by concrete subclasses.
